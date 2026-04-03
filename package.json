@@ -1,0 +1,42 @@
+{
+  "name": "texttool-web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:html": "tsc -b && vite build --mode single && node scripts/make-single-html.cjs",
+    "export:html": "npm run build:html && node scripts/copy-to-root.cjs",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "fix:encoding": "node -e \"const fs=require('fs');const path=require('path');const roots=['src'];function walk(dir){for(const ent of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,ent.name);if(ent.isDirectory()) walk(p); else if(/\\.(ts|tsx|css)$/.test(ent.name)){const b=fs.readFileSync(p); if(b.includes(0)){ const s=b.toString('utf16le'); fs.writeFileSync(p, s, {encoding:'utf8'}); console.log('converted', p); }}}} for(const r of roots){const full=path.join(process.cwd(),r); if(fs.existsSync(full)) walk(full);} \""
+  },
+  "dependencies": {
+    "@tanstack/react-table": "^8.21.3",
+    "@tanstack/react-virtual": "^3.13.12",
+    "clsx": "^2.1.1",
+    "papaparse": "^5.5.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-resizable-panels": "^2.1.9",
+    "xlsx": "^0.18.5",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/papaparse": "^5.3.16",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.57.0",
+    "vite-plugin-singlefile": "^2.3.0",
+    "vite": "^6.0.0"
+  }
+}
